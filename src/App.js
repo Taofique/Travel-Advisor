@@ -10,7 +10,8 @@ import Map from "./components/Map/Map";
 export const App = () => {
   const [places, setPlaces] = useState([]);
 
-  const [coordinates, setCoordinates] = useState({});
+  const [coordinates, setCoordinates] = useState({ lat: null, lng: null });
+
   const [bounds, setBounds] = useState(null);
 
   useEffect(() => {
@@ -22,12 +23,13 @@ export const App = () => {
   }, []);
 
   useEffect(() => {
-    console.log(coordinates, bounds);
-    getPlacesData(bounds.sw, bounds.ne).then((data) => {
-      console.log(data);
-      setPlaces(data);
-    });
+    if (bounds && coordinates.lat && coordinates.lng) {
+      getPlacesData(bounds.sw, bounds.ne).then((data) => {
+        setPlaces(data);
+      });
+    }
   }, [coordinates, bounds]);
+
   return (
     <>
       <CssBaseline />
