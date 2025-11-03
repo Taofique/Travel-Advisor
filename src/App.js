@@ -12,7 +12,7 @@ export const App = () => {
 
   const [coordinates, setCoordinates] = useState({ lat: null, lng: null });
 
-  const [bounds, setBounds] = useState(null);
+  const [bounds, setBounds] = useState({});
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
@@ -45,6 +45,7 @@ export const App = () => {
             setCoordinates={setCoordinates}
             setBounds={setBounds}
             coordinates={coordinates}
+            places={places}
           />
         </Grid>
       </Grid>
