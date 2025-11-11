@@ -16,10 +16,11 @@ import { Rating } from "@material-ui/lab";
 
 import useStyles from "./styles";
 
-const PlaceDetails = ({ place }) => {
+const PlaceDetails = ({ place, selected, refProp }) => {
   const classes = useStyles();
 
-  // console.log("Restaurants data:", place);
+  if (selected)
+    refProp?.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <Card elevation={6}>
@@ -66,7 +67,7 @@ const PlaceDetails = ({ place }) => {
             my={1}
             alignItems="center"
           >
-            <img src={award.images.small} />
+            <img src={award.images.small} alt="awards images" />
             <Typography variant="subtitle2" color="textSecondary">
               {award.display_name}
             </Typography>
